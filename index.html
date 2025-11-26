@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Landing Page</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+    <!-- font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap"
+        rel="stylesheet">
+</head>
+
+<style>
+    body {
+        padding-top: 56px;
+    }
+
+    .jumbotron {
+        background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url(images/banner.png);
+        backdrop-filter: blur(0.7);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .background-header {
+        height: 400px;
+        /* background-image: url('/images/header-bg.jpg'); */
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        position: relative;
+    }
+
+    .montserrat-700 {
+        font-family: "Montserrat", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 700;
+        font-style: normal;
+    }
+
+    .montserrat-600 {
+        font-family: "Montserrat", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 600;
+        font-style: normal;
+    }
+
+    .montserrat-500 {
+        font-family: "Montserrat", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 500;
+        font-style: normal;
+    }
+
+    .container-fluid h1 {
+        padding-top: 120px;
+        text-align: center;
+        font-family: 'montserrat', sans-serif;
+        font-weight: 700;
+        font-optical-sizing: auto;
+        font-style: normal;
+    }
+
+    .source-sans-3-300 {
+        font-family: "Source Sans 3", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 300;
+        font-style: normal;
+    }
+
+    .source-sans-3-400 {
+        font-family: "Source Sans 3", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 500;
+        font-style: normal;
+    }
+
+    .btn-primer {
+        transition: 0.4s;
+        background-color: #3396D3;
+        border-color: #2c88e9;
+        color: #fff;
+    }
+
+    .btn-primer:hover {
+        transition: 0.4s;
+        border-radius: 25px;
+        background-color: rgb(39, 109, 153);
+        border-color: #1d7ce0;
+        color: #fff;
+    }
+
+    .btn-second {
+        transition: 0.4s;
+        background-color: #a0aeb9;
+        border-color: #90a6b6;
+        color: #fff;
+    }
+
+    .btn-second:hover {
+        transition: 0.4s;
+        border-radius: 25px;
+        background-color: #87929b;
+        border-color: #90a6b6;
+        color: #fff;
+    }
+
+    p a.btn {
+        margin: 10px 4px;
+    }
+
+    h2.sub:before,
+    h2.sub:after {
+        content: "";
+        display: inline-block;
+        width: 30%;
+        height: 2px;
+        position: relative;
+        vertical-align: middle;
+        background-color: #3396D3;
+        /* margin: 0 10px; */
+    }
+
+    h2.sub:before {
+        right: 0.5em;
+        margin-left: -50%;
+    }
+
+    h2.sub:after {
+        left: 0.5em;
+        margin-right: -50%;
+    }
+
+    .cover {
+        background: no-repeat center/cover;
+        border-radius: 20px;
+    }
+
+    .grid-container {
+        display: grid;
+        grid-template-rows: 1fr 2fr 2fr;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1em 1em;
+        width: 100%;
+        height: 100%;
+    }
+
+    #article1 {
+        grid-area: 2 / 1 / 3 / 2;
+        /* background-color: rgba(199, 91, 92, 0.5); */
+        height: min-content;
+    }
+
+    #article2 {
+        grid-area: 3 / 1 / 4 / 2;
+        /* background-color: rgba(219, 214, 82, 0.5); */
+        height: min-content;
+    }
+
+    #image {
+        grid-area: 2 / 2 / 4 / 3;
+        /* background-color: rgba(197, 31, 50, 0.5); */
+        height: fit-content;
+    }
+
+    #judul {
+        grid-area: 1 / 1 / 2 / 3;
+        /* background-color: rgba(31, 197, 109, 0.5); */
+    }
+
+    @media screen and (max-width : 600px) {
+        .grid-container {
+            grid-template-rows: auto;
+            grid-template-columns: 1fr;
+        }
+
+        #article1,
+        #article2,
+        #image,
+        #judul {
+            grid-area: auto;
+        }
+
+        h2.sub:before,
+        h2.sub:after {
+            content: "";
+            display: inline-block;
+            width: 1em;
+            height: 2px;
+            position: relative;
+            vertical-align: middle;
+            background-color: #3396D3;
+            /* margin: 0 10px; */
+        }
+
+        .background-header {
+            height: auto;
+            padding: 4rem 0;
+        }
+    }
+</style>
+
+<body>
+    <!-- navbar -->
+    <nav class="navbar bg-body-tertiary navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="/images/logo.png" alt="Logo" height="40" />
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse montserrat-500" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#portofolio">Portofolio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+    </nav>
+
+    <!-- jumbotron -->
+    <header class="jumbotron container-fluid background-header">
+        <div class="container-fluid text-center text-white">
+            <h1 class="display-5 montserrat-700">Gerbang Digital untuk Setiap Visi</h1>
+            <p class="lead source-sans-3-300">Kami mengubah ide Anda menjadi interface web yang responsif, cepat, dan
+                berkelas, dirancang untuk konversi optimal.</p>
+            <p>
+                <a href="#" class="btn btn-primer btn-lg montserrat-600" role="button">Mulai Proyek</a>
+                <a href="#" class="btn btn-second btn-lg montserrat-600" role="button">Konsultasi Gratis</a>
+            </p>
+        </div>
+    </header>
+
+    <!-- services -->
+    <section id="services" class="container-fluid my-5">
+        <div class="row text-center">
+            <div class="col-12 pb-4">
+                <h2 class="montserrat-700 sub mb-4" style="margin-top: 4rem !important;">Mengapa memilih kami ?</h2>
+            </div>
+            <div class="col-12 col-md-4">
+                <i class="fa-solid fa-compass-drafting fa-2xl my-5"></i>
+                <h3 class="montserrat-700">Desain Responsif</h3>
+                <p class="source-sans-3-300">Menciptakan desain yang menarik dan responsif untuk pengalaman pengguna
+                    yang optimal.</p>
+            </div>
+            <div class="col-12 col-md-4">
+                <i class="fa-solid fa-pen fa-2xl my-5"></i>
+                <h3 class="montserrat-700">Kustomisasi Penuh</h3>
+                <p class="source-sans-3-300">Desain custom yang mencerminkan identitas merek Anda, bukan sekadar
+                    template standar.</p>
+            </div>
+            <div class="col-12 col-md-4">
+                <i class="fa-solid fa-code fa-2xl my-5"></i>
+                <h3 class="montserrat-700">Frontend Berkualitas</h3>
+                <p class="source-sans-3-300">Kami menggunakan teknologi frontend terkini untuk memastikan landing page
+                    Anda cepat dimuat, aman, dan SEO-friendly.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- portofolio -->
+    <section id="portofolio" class="container-fluid my-5">
+        <div class="row text-center ">
+            <div class="col-12 pb-4">
+                <h2 class="montserrat-700 sub text-center mb-5" style="margin-top: 4rem !important;">Portofolio Kami
+                </h2>
+            </div>
+
+            <div class="col-12 col-md-4 mb-4">
+                <div class="card mx-auto shadow" style="width: 18rem;">
+                    <img src="images/e-commerce/1.png" class="card-img-top" alt="e-commerce">
+                    <div class="card-body">
+                        <h5 class="card-title montserrat-600">Website E-commerce</h5>
+                        <p class="card-text source-sans-3-300">Website E-commerce sederhana. Menampilkan beberapa produk
+                            unggulan di halaman home, serta dapat menggunakan keyword untuk mencari produk yang
+                            diinginkan..</p>
+                        <a href="#" class="btn btn-primer montserrat-500" data-bs-toggle="modal"
+                            data-bs-target="#e-commerce">Selengkapnya</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4 mb-4 ">
+                <div class="card mx-auto shadow-lg" style="width: 18rem;">
+                    <img src="images/perpus/1.png" class="card-img-top" alt="Perpustakaan">
+                    <div class="card-body">
+                        <h5 class="card-title montserrat-600">Website Admin Perpustakaan</h5>
+                        <p class="card-text source-sans-3-300">Website admin Perpustakaan. Dapat menambahkan, mengedit
+                            serta menghapus data buku maupun peminjam dalam satu aplikasi Website.. </p>
+                        <a href="#" class="btn btn-primer montserrat-500" data-bs-toggle="modal"
+                            data-bs-target="#Perpus">Selengkapnya</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4 mb-4 ">
+                <div class="card mx-auto shadow" style="width: 18rem;">
+                    <img src="images/mts/1.png" class="card-img-top" alt="Website Sekolah">
+                    <div class="card-body">
+                        <h5 class="card-title montserrat-600">Website Sekolah</h5>
+                        <p class="card-text source-sans-3-300">Website sekolah. Menampilkan keunggulan sekolah,
+                            prestasi, daftar extra kurikuler, infofmasi PPDB serta kontak sekolah.</p>
+                        <a href="#" class="btn btn-primer montserrat-500" data-bs-toggle="modal"
+                            data-bs-target="#Mts">Selengkapnya</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Modal Mts -->
+    <div class="modal fade" id="Mts" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-4 montserrat-700" id="staticBackdropLabel">Website Sekolah</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- carousel -->
+                    <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img class="d-block w-100" src="images/mts/1.png" alt="First slide">
+                            </div>
+                            <div class="carousel-item">
+                                <img class="d-block w-100" src="images/mts/2.png" alt="Second slide">
+                            </div>
+                            <div class="carousel-item">
+                                <img class="d-block w-100" src="images/mts/3.png" alt="Third slide">
+                            </div>
+                            <div class="carousel-item">
+                                <img class="d-block w-100" src="images/mts/4.png" alt="Fourth slide">
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev text-dark" type="button"
+                            data-bs-target="#carouselExampleControls" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls"
+                            data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                    <!-- end carousel -->
+                </div>
+                <div class="modal-footer">
+                    <!-- <button type="button" class="btn btn-second" data-bs-dismiss="modal">Keluar</button> -->
+                    <p class="source-sans-3-400">Website sekolah. Menampilkan keunggulan sekolah,
+                        prestasi, daftar extra kurikuler, infofmasi PPDB serta kontak sekolah.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end modal mts-->
+
+    <!-- Modal Perpus -->
+    <div class="modal fade" id="Perpus" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-4 montserrat-700" id="staticBackdropLabel">Website Admin Perpustakaan</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- carousel -->
+                    <div id="carouselExampleControls2" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img class="d-block w-100" src="images/perpus/1.png" alt="First slide">
+                            </div>
+                            <div class="carousel-item">
+                                <img class="d-block w-100" src="images/perpus/2.png" alt="Second slide">
+                            </div>
+                            <div class="carousel-item">
+                                <img class="d-block w-100" src="images/perpus/3.png" alt="Third slide">
+                            </div>
+                            <div class="carousel-item">
+                                <img class="d-block w-100" src="images/perpus/4.png" alt="Fourth slide">
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev text-dark" type="button"
+                            data-bs-target="#carouselExampleControls2" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls2"
+                            data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                    <!-- end carousel -->
+                </div>
+                <div class="modal-footer">
+                    <!-- <button type="button" class="btn btn-second" data-bs-dismiss="modal">Keluar</button> -->
+                    <p class="source-sans-3-400">Website admin Perpustakaan. Dapat menambahkan, mengedit serta menghapus
+                        data buku maupun peminjam dalam satu aplikasi Website. Dapat di pakai oleh beberapa admin kaerna
+                        sudah ada fitur login</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end modal Perpus-->
+
+    <!-- Modal Perpus -->
+    <div class="modal fade" id="e-commerce" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-4 montserrat-700" id="staticBackdropLabel">Website E-commerce</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- carousel -->
+                    <div id="carouselExampleControls3" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img class="d-block w-100" src="images/e-commerce/1.png" alt="First slide">
+                            </div>
+                            <div class="carousel-item">
+                                <img class="d-block w-100" src="images/e-commerce/2.png" alt="Second slide">
+                            </div>
+                            <div class="carousel-item">
+                                <img class="d-block w-100" src="images/e-commerce/3.png" alt="Third slide">
+                            </div>
+                            <div class="carousel-item">
+                                <img class="d-block w-100" src="images/e-commerce/4.png" alt="Fourth slide">
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev text-dark" type="button"
+                            data-bs-target="#carouselExampleControls3" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls3"
+                            data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                    <!-- end carousel -->
+                </div>
+                <div class="modal-footer">
+                    <!-- <button type="button" class="btn btn-second" data-bs-dismiss="modal">Keluar</button> -->
+                    <p class="source-sans-3-400">Website E-commerce sederhana. Menampilkan beberapa produk unggulan di
+                        halaman home, serta dapat menggunakan keyword untuk mencari produk yang diinginkan. Terdapat
+                        pengelompokan produk berdasarkan kategori serta dapat memunculkan produk dari kategori yang sama
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end modal Perpus-->
+
+    <!-- about -->
+    <section id="about">
+        <div class="container grid-container">
+            <h2 class="text-center pb-5 sub montserrat-700" style="margin-top: 4rem !important;" id="judul">Tentang Kami
+            </h2>
+            <!-- <div class="row">
+                <div class="col-12 col-md-6">
+                    <h2>Visi dan Misi</h2>
+                    <h4>Membantu setiap pelaku usaha mengembangkan bisnis mereka dan mencapai Visi mereka secara Online</h4>
+                    <p>
+                    Kami adalah tim profesional yang berdedikasi untuk membantu bisnis Anda tumbuh dan berkembang di dunia digital. Dengan pengalaman luas dalam pengembangan web, desain UI/UX, dan strategi pemasaran digital, kami berkomitmen untuk memberikan solusi yang tepat guna memenuhi kebutuhan unik setiap klien kami.
+                    </p>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="vh-100 cover" style="background-image: url(images/about-1.png);"></div>
+                </div>
+            </div> -->
+            <div id="article1">
+                <h2 class="montserrat-700">Visi dan Misi</h2>
+                <h4 class="montserrat-600">Membantu setiap pelaku usaha mengembangkan bisnis mereka dan mencapai Visi
+                    mereka secara Online</h4>
+                <p class="source-sans-3-400 text-secondary">
+                    Kami adalah tim profesional yang berdedikasi untuk membantu bisnis Anda tumbuh dan berkembang di
+                    dunia digital. Dengan pengalaman luas dalam pengembangan web, desain UI/UX, dan strategi pemasaran
+                    digital, kami berkomitmen untuk memberikan solusi yang tepat guna memenuhi kebutuhan unik setiap
+                    klien kami.
+                </p>
+            </div>
+            <div id="image">
+                <div class="vh-100 cover" style="background-image: url(images/about-1.png);"></div>
+            </div>
+            <div id="article2">
+                <h2 class="montserrat-700">Komitmen Kami</h2>
+                <h4 class="montserrat-600">Kami ingin menjadi partner jangka panjang Anda bukan hanya vendor sekali
+                    pakai.</h4>
+                <p class="source-sans-3-400 text-secondary">
+                    Kami memahami bahwa website adalah investasi penting dalam pertumbuhan bisnis. Maka, setiap proyek
+                    kami kerjakan dengan pendekatan strategis dan rasa tanggung jawab tinggi.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- contact -->
+    <section id="contact">
+        <div class="container-fluid my-5 text-center">
+            <h2 class="sub montserrat-700">Hubungi Kami</h2>
+            <p class="source-sans-3-400 my-5">Segera Hubungi Kami, Buka Gerbang Digitalmu Sekarang!</p>
+            <button type="button" class="btn btn-primer montserrat-600">Hubungi Kami Sekarang</button>
+        </div>
+    </section>
+
+    <!-- footer -->
+    <footer class="d-flex flex-wrap justify-content-around align-items-center py-4 my-4 border-top">
+        <div class="col-md-4 d-flex align-items-center">
+            <span class="mb-3 mb-md-0 montserrat-500">© 2025, Ahmad Aditya</span>
+        </div>
+        <ul class="nav col-md-4 justify-content-end list-unstyled d-flex">
+            <li class="ms-3">
+                <a class="text-dark" href="#" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram fa-xl"></i>
+                </a>
+            </li>
+            <li class="ms-3">
+                <a class="text-dark" href="#" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook fa-xl"></i>
+                </a>
+            </li>
+        </ul>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="https://kit.fontawesome.com/ae822d8dde.js" crossorigin="anonymous"></script>
+</body>
+
+</html>
